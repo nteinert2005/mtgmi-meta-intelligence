@@ -30,12 +30,16 @@ def download(url: str, dest: Path) -> Path:
         return dest 
 
     dest.parent.mkdir(parents=True, exist_ok=True)
+
+    tmp = dest.with_name(dest.name + ".part")
+    # tmp.replace(dest)
     
     with httpx.stream("GET", url, headers=HEADERS, timeout=60, follow_redirects=True) as r: 
         r.raise_for_status()
-        with open(dest, "wb") as f: 
+        with open(tmp, "wb") as f: 
             f.writelines(r.iter_bytes())
 
+    tmp.replace(dest)
     return dest 
 
 def to_parquet(raw_json: Path, out: Path) -> None:
