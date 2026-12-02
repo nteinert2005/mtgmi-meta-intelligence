@@ -1,6 +1,8 @@
 from pathlib import Path
 
 import httpx
+import gzip
+import polars as pl 
 
 BULK_URL = "https://api.scryfall.com/bulk-data"
 HEADERS = {
@@ -8,6 +10,32 @@ HEADERS = {
     "Accept": "application/json"
 }
 DATA_DIR = Path(__file__).resolve().parents[3] / "data"
+NON_CARD_LAYOUTS = [
+    "art_series", 
+    "front_card", 
+    "token", 
+    "double_faced_token", 
+    "emblem", 
+    "planar", 
+    "scheme", 
+    "vanguard"
+]
+COLUMNS = [
+    "oracle_id", 
+    "name", 
+    "layout", 
+    "mana_cost", 
+    "cmc", 
+    "type_line", 
+    "oracle_text", 
+    "colors", 
+    "color_identity", 
+    "keywords", 
+    "power", 
+    "toughness", 
+    "rarity", 
+    "set"
+]
 
 def get_oracle_bulk_info() -> dict: 
     """ Ask Scryfall which oracle_cards file is current. Return its download_uri and updated_at."""
@@ -42,8 +70,29 @@ def download(url: str, dest: Path) -> Path:
     tmp.replace(dest)
     return dest 
 
-def to_parquet(raw_json: Path, out: Path) -> None:
+def to_parquet(raw_path: Path, out: Path) -> None:
     """ Load with polars, keep the columns we need, write parquet"""
+    with gzip.open(raw_path, "rb") as f: 
+        df = pl.read_ndjson(f, infer_schema_length=None)
+        df = df.filter(~pl.col("layout").is_in(NON_CARD_LAYOUTS))
+
+        faces_text = (
+            pl.col("card_faces")
+            .list.eval(pl.element().struct.field("oracle_text"))
+            .list.join("\n//\n")
+        )
+
+        front_cost = pl.col("card_faces").list.first().struct.field("mana_cost")
+        df = df.with_columns(
+            pl.coalesce("oracle_text", faces_text).alias("oracle_text"),
+            pl.coalesce("mana_cost", front_cost).alias("mana_cost")
+        )
+
+        df = df.select(COLUMNS)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        df.write_parquet(out)
+
+    # print(df.filter(pl.col("name").str.starts_with("Delver of Secrets")).select("name", "mana_cost", "oracle_text"))
 
 def main() -> None: 
     """Run all three steps in order"""
@@ -56,7 +105,7 @@ def main() -> None:
     # print(dest)
 
     download_path = download(download_data["download_uri"], dest)
-    print(download_path)
+    to_parquet(download_path, DATA_DIR / "parquet" / "cards.parquet")
 
 if __name__ == "__main__":
     main() 
