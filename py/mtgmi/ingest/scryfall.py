@@ -1,8 +1,8 @@
+import gzip
 from pathlib import Path
 
 import httpx
-import gzip
-import polars as pl 
+import polars as pl
 
 BULK_URL = "https://api.scryfall.com/bulk-data"
 HEADERS = {
@@ -44,7 +44,6 @@ def get_oracle_bulk_info() -> dict:
     body = r.json()
     for item in body["data"]:
         if item["type"] == "oracle_cards":
-            # print(item)
             return {
                 "updated_at": item["updated_at"], 
                 "download_uri": item["jsonl_download_uri"]
@@ -60,7 +59,6 @@ def download(url: str, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
 
     tmp = dest.with_name(dest.name + ".part")
-    # tmp.replace(dest)
     
     with httpx.stream("GET", url, headers=HEADERS, timeout=60, follow_redirects=True) as r: 
         r.raise_for_status()
@@ -92,18 +90,15 @@ def to_parquet(raw_path: Path, out: Path) -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         df.write_parquet(out)
 
-    # print(df.filter(pl.col("name").str.starts_with("Delver of Secrets")).select("name", "mana_cost", "oracle_text"))
-
+    
 def main() -> None: 
     """Run all three steps in order"""
     download_data = get_oracle_bulk_info()
 
-    # print(download_data["download_uri"])
-
+    
     date = download_data["download_uri"].split("/")[4].split(".")[0].split("-")[2]
     dest = DATA_DIR / "raw" / "scryfall" / f"oracle_cards_{date}.jsonl.gz"
-    # print(dest)
-
+    
     download_path = download(download_data["download_uri"], dest)
     to_parquet(download_path, DATA_DIR / "parquet" / "cards.parquet")
 
