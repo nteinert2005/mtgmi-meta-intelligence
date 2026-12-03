@@ -107,12 +107,26 @@ Data and trained models are written to `data/` and `artifacts/`, which are not c
 
 ## Roadmap
 
+**Done**
 - [x] Data pipeline: Scryfall and 17Lands ingestion
 - [x] GIH WR and a skill-adjusted card model
-- [x] Pick baselines and a PyTorch pick model
-- [ ] **Cross-set generalization:** train on some sets, test on an unseen one. This needs card features (rules-text embeddings, mana value, type) instead of per-set card IDs.
+- [x] Pick baselines and a PyTorch pick model (EXP-001, EXP-002)
+
+**Next, in order**
+
+| Stage | What gets built | Done when |
+|---|---|---|
+| 0. Public repo | Clean generated files out of git history, push to GitHub, and add GitHub Actions running `ruff` and `pytest` on every push | The repo is public with a passing checks badge |
+| 1. EXP-003: cross-set model | Cards described by features (rules-text embeddings, mana value, type) instead of per-set IDs. Train on several sets, test on an unseen one. Then publish a dated forecast for a set with no game data yet, committed to git before the data exists. | It rates cards in a set it has never seen, with accuracy reported against the per-set model and ATA, and a forecast is committed |
+| 2. Coach v1 | Next.js site: a page per card (raw vs. skill-adjusted value, best fits) and a post-draft replay that grades each pick. The model runs in the browser from exported weights (JSON plus TypeScript scoring), so the site deploys statically with no Python server. | A held-out draft can be replayed pick by pick, each with the model's ranking and reason |
+| 3. Coach v2 | Type in a pack and pool, get ranked picks with reasons and confidence | Recommendations blend pick prediction with outcome data (skill-adjusted values), not crowd imitation alone |
+| 4. Live assist | A reader for MTG Arena's detailed log, plus a window beside the game showing coach v2's output | Works through a full live draft; respects Wizards' current third-party tool policy and event rules, and can be switched off |
+
+Every stage ends with a short public write-up (500–800 words: what was built, the result, one surprise). Target pace: Stages 0 and 1 in about two weeks.
+
+**Later**
 - [ ] **Economics experiments:** wheel probability as option value, color signals from late picks, nested-logit pick models, and ATA as "price" against skill-adjusted value as "fundamental value"
-- [ ] **Web app (Next.js):** card pages, a draft replay lab and a model observatory
+- [ ] **Model observatory:** benchmarks, calibration and experiment history in the web app
 - [ ] **Research agent:** answers questions using the project's own statistics and models, with an evaluation set that checks its numbers
 
 ## Stack
