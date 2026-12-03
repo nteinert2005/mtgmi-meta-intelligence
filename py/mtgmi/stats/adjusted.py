@@ -1,7 +1,7 @@
-import polars as pl 
+import polars as pl
 from sklearn.linear_model import LogisticRegression
 
-from mtgmi.stats.card_stats import card_names, GAMES_DIR, STATS_DIR
+from mtgmi.stats.card_stats import GAMES_DIR, STATS_DIR, card_names
 
 
 def build_features(lf: pl.LazyFrame) -> pl.DataFrame:
