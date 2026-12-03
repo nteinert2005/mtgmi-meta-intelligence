@@ -21,7 +21,7 @@ def gih_wr(lf: pl.LazyFrame) -> pl.DataFrame:
                 in_hand.sum().alias("gih_games"),
             )
         )
-        return pl.concat(rows).collect().sort("gih_wr", descending=True)
+    return pl.concat(rows).collect().sort("gih_wr", descending=True)
 
     
 def main() -> None: 
@@ -31,7 +31,7 @@ def main() -> None:
     print(stats.tail(3))
 
     STATS_DIR.mkdir(parents=True, exist_ok=True)
-    stats.write_parquet(STATS_DIR / "FRA.gih_wr.parquet")
+    stats.write_parquet(STATS_DIR / "FRA_gih_wr.parquet")
 
 if __name__ == "__main__":
     main() 
