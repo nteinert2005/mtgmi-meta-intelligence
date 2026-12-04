@@ -1,11 +1,12 @@
-import json 
-import torch
-import numpy as np 
+import json
 
-from mtgmi.model.train import MODEL_PATH
-from mtgmi.transform.site_data import WEB_DATA_DIR
+import numpy as np
+import torch
+
 from mtgmi.model.dataset import PICKS_PATH
 from mtgmi.model.net import PickModel
+from mtgmi.model.train import MODEL_PATH
+from mtgmi.transform.site_data import WEB_DATA_DIR
 
 FIXTURE_DIR = WEB_DATA_DIR.parent.parent / "tests" / "fixtures"
 
