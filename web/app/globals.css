@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0b0f;
+  --color-surface: #15151b;
+  --color-raised: #1c1c24;
+  --color-line: #26262f;
+  --color-text: #f4f4f6;
+  --color-muted: #8b8b96;
+  --color-accent: #7c5cff;
+  --color-up: #34d399;
+  --color-down: #f87171;
+
+  --color-mtg-w: #f8e7b9;
+  --color-mtg-u: #3b8fd9;
+  --color-mtg-b: #a69f9d;
+  --color-mtg-r: #e0453a;
+  --color-mtg-g: #2fa36b;
+
+  --radius-panel: 16px;
+  --radius-control: 10px;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.stat {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
