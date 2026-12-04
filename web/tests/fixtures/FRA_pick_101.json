@@ -1,0 +1,47 @@
+{
+  "pos": 17,
+  "pack": [
+    "Academic Ascent",
+    "Cast Away Doubt",
+    "Chandra's Emberling",
+    "Forest",
+    "Hexhaven Dueling Arena",
+    "Keeper of the Quiet Hour",
+    "Living Library",
+    "Overgrown Farmland",
+    "Proft, Consulting Detective",
+    "Proft, Sinister Mastermind",
+    "Unsummon"
+  ],
+  "pool": {
+    "Archive Arbiter": 1,
+    "Chandra, Chill of Compliance": 1,
+    "Codie, Ravenous Codex": 1,
+    "Heartwood Crafter": 1,
+    "Island": 1,
+    "Konstrari Improviser": 1,
+    "Living Library": 1,
+    "Mindseeker Oculus": 3,
+    "Pia, Aether Ascetic": 1,
+    "Plan for All Outcomes": 1,
+    "Sphinx of False Conclusions": 1,
+    "Traxos, Academy Guardian": 1,
+    "Unsummon": 1,
+    "Vigorbloom Vanguard": 1,
+    "Way of the Wildspeaker": 1
+  },
+  "actual": "Proft, Consulting Detective",
+  "expected": {
+    "Academic Ascent": 0.0007,
+    "Cast Away Doubt": 0.0006,
+    "Chandra's Emberling": 0.0013,
+    "Forest": 0.0001,
+    "Hexhaven Dueling Arena": 0.0018,
+    "Keeper of the Quiet Hour": 0.0321,
+    "Living Library": 0.003,
+    "Overgrown Farmland": 0.0403,
+    "Proft, Consulting Detective": 0.7301,
+    "Proft, Sinister Mastermind": 0.008,
+    "Unsummon": 0.182
+  }
+}
