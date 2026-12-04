@@ -8,3 +8,7 @@ export function getCards(){
 export function getCard(slug){
     return cards.find((card) => slugify(card.name) === slug);
 }
+
+export function getCardByName(name) {
+    return cards.find((card) => card.name === name)
+}

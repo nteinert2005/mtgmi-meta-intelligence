@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { getCard, getCards } from "@/lib/cards";
+import { getCard, getCardByName, getCards } from "@/lib/cards";
 import Image from "next/image";
 import { slugify } from "@/lib/slug";
 import { notFound } from "next/navigation";
 import { COLOR_DOT } from "@/app/_components/colors";
+import { similarCards } from "@/lib/similar";
+import CardTile from "@/app/_components/CardTile";
 
 
 export function generateStaticParams() {
@@ -41,6 +43,7 @@ async function CardDetails({ params }) {
   if (!card) notFound();
 
   return (
+    <>
     <div className="grid gap-8 mt-6 md:grid-cols-[320px_1fr]">
         <div>
             <Image 
@@ -99,6 +102,19 @@ async function CardDetails({ params }) {
             </a>
         </div>
     </div>
+    <section className="mt-12">
+            <h2 className="text-xl font-semibold"> Drafted like: </h2>
+            <p className="mt-1 text-sm text-muted">
+                Cards the pick model treats most similarly; wanted by the same kind of people. 
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                {similarCards(card.name).map((s) => (
+                    <CardTile key={s.name} card={getCardByName(s.name)} /> 
+                ))}
+            </div>
+        </section>
+        </>
+    
   )
 }
 
