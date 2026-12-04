@@ -38,3 +38,5 @@ def main():
     REPLAY_PATH.write_text(json.dumps(drafts))
     print(f"Wrote {len(drafts)} drafts to {REPLAY_PATH}")
 
+if __name__ == "__main__":
+    main()
