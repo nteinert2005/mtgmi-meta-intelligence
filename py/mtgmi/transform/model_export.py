@@ -9,8 +9,8 @@ def main() -> None:
     ck = torch.load(MODEL_PATH)
 
     sd = ck["state_dict"]
-    emb = sd["card_emb.weight"].numpy().round(4).tolist()
-    bias = sd["card_bias"].numpy().round(4).tolist()
+    emb = sd["card_emb.weight"].numpy().astype("float64").round(4).tolist()
+    bias = sd["card_bias"].numpy().astype("float64").round(4).tolist()
 
     out = {
         "names": ck["names"], 

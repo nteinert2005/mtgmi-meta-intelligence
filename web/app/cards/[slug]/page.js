@@ -58,7 +58,7 @@ async function CardDetails({ params }) {
         </div>
         <div className="space-y-4">
             <h1 className="text-4xl font-bold tracking-tight">
-                { card.name}
+                {card.name}
             </h1>
             <p className="text-muted">{card.type_line}</p>
             <p className="text-muted">{card.mana_cost}</p>
@@ -77,7 +77,7 @@ async function CardDetails({ params }) {
                     : (
                         <>
                     <p className="stat mt-1 text-3xl font-semibold">{(card.gih_wr * 100).toFixed(1)}%</p>
-                    <p>{card.gih_games.toLocaleString("en-US")} games</p>
+                    <p className="text-sm text-muted">{card.gih_games.toLocaleString("en-US")} games</p>
                     </>
                     )}
                 </div>
@@ -94,7 +94,7 @@ async function CardDetails({ params }) {
                 <div className="rounded-panel border border-line bg-surface p-5">
                     <p className="text-[11px] uppercase tracking-[0.08em] text-muted"> Average Pick </p>
                     <p className="stat mt-1 text-3xl font-semibold">{card.ata}</p>
-                    <p>picked {card.times_picked.toLocaleString("en-US")} times </p>
+                    <p className="text-sm text-muted">picked {card.times_picked.toLocaleString("en-US")} times </p>
                 </div>
             </div>
             <a className="inline-block text-sm text-accent hover:underline" href={card.scryfall_uri} target="_blank" rel="noopener noreferrer">

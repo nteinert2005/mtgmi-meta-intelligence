@@ -19,9 +19,9 @@ export function similarCards(name, k = 5) {
     return model.names
         .map((other, j) => ({
             name: other,
-            similiarity: dot(UNIT[i], UNIT[j])
+            similarity: dot(UNIT[i], UNIT[j])
         }))
         .filter((c) => c.name !== name)
-        .sort((a, b) => b.similiarity - a.similiarity)
+        .sort((a, b) => b.similarity - a.similarity)
         .slice(0, k)
 }
