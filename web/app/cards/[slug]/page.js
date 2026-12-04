@@ -59,7 +59,7 @@ async function CardDetails({ params }) {
             </h1>
             <p className="text-muted">{card.type_line}</p>
             <p className="text-muted">{card.mana_cost}</p>
-            <p className="captialize text-muted">{card.rarity}</p>
+            <p className="capitalize text-muted">{card.rarity}</p>
             <div className="mt-2 flex gap-1">
                                 {card.colors.map((c) => (
                                     <span key={c} className={`size-2.5 rounded-full ${COLOR_DOT[c]}`} />
@@ -80,13 +80,18 @@ async function CardDetails({ params }) {
                 </div>
                 <div className="rounded-panel border border-line bg-surface p-5">
                     <p className="text-[11px] uppercase tracking-[0.08em] text-muted"> Skill-Adjusted </p>
+                    { card.gih_games < 500 ? (
+                        <p className="stat mt-1 text-muted">Not enough games </p>
+                    ):
+                    <>
                     <p className="stat mt-1 text-3xl font-semibold">#{card.adj_rank}</p>
                     <Movement moved={card.moved} />
+                    </>}
                 </div>
                 <div className="rounded-panel border border-line bg-surface p-5">
                     <p className="text-[11px] uppercase tracking-[0.08em] text-muted"> Average Pick </p>
                     <p className="stat mt-1 text-3xl font-semibold">{card.ata}</p>
-                    <p>picked {card.times_picked} times </p>
+                    <p>picked {card.times_picked.toLocaleString("en-US")} times </p>
                 </div>
             </div>
             <a className="inline-block text-sm text-accent hover:underline" href={card.scryfall_uri} target="_blank" rel="noopener noreferrer">
