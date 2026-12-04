@@ -1,8 +1,8 @@
-import time 
+import time
 
-import numpy as np 
-import torch 
-from torch import nn 
+import numpy as np
+import torch
+from torch import nn
 
 from mtgmi.ingest.scryfall import DATA_DIR
 from mtgmi.model.dataset import PICKS_PATH

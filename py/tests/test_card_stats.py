@@ -1,7 +1,8 @@
-import polars as pl 
-import pytest 
+import polars as pl
+import pytest
 
 from mtgmi.stats.card_stats import card_names, gih_wr
+
 
 @pytest.fixture
 def games() -> pl.LazyFrame:

@@ -34,7 +34,9 @@ COLUMNS = [
     "power", 
     "toughness", 
     "rarity", 
-    "set"
+    "set", 
+    "image_url", 
+    "scryfall_uri"
 ]
 
 def get_oracle_bulk_info() -> dict: 
@@ -83,7 +85,10 @@ def to_parquet(raw_path: Path, out: Path) -> None:
         front_cost = pl.col("card_faces").list.first().struct.field("mana_cost")
         df = df.with_columns(
             pl.coalesce("oracle_text", faces_text).alias("oracle_text"),
-            pl.coalesce("mana_cost", front_cost).alias("mana_cost")
+            pl.coalesce("mana_cost", front_cost).alias("mana_cost"),
+            pl.coalesce(pl.col("image_uris").struct.field("normal"),
+                        pl.col("card_faces").list.first().struct.field("image_uris").struct.field("normal"),
+                        ).alias("image_url")
         )
 
         df = df.select(COLUMNS)
